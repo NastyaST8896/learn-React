@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
+import MyButton from './UI/button/MyButton.jsx';
 
-const PostItem = (props) => {
+const PostItem = forwardRef((props, ref) => {
     return (
-        <div className="post">
+        <div ref={ref} className="post">
             <div className="post-content">
                 <strong>{props.number}.{props.post.title}</strong>
                 <div>
@@ -10,10 +11,12 @@ const PostItem = (props) => {
                 </div>
             </div>
             <div className="post-btns">
-                <button>Удалить</button>
+                <MyButton onClick={() => props.remove(props.post)}>
+                    Удалить
+                </MyButton>
             </div>
         </div>
     );
-};
+});
 
 export default PostItem;

@@ -1,14 +1,18 @@
-import React, { useState } from 'react';
+import React, { createRef, useState } from 'react';
 import MyInput from './UI/input/MyInput.jsx';
 import MyButton from './UI/button/MyButton.jsx';
 
-const PostForm = (props) => {
+const PostForm = ({create}) => {
     const [post, setPost] = useState({ title: '', body: '' });
 
-    const handleClick = (e) => {
+    const addNewPost = (e) => {
         e.preventDefault();
-
-        props.onPostAdd({ ...post, id: Date.now() });
+        const newPost = {
+            ...post,
+            id: Date.now(),
+            nodeRef: createRef()
+        }
+        create(newPost);
         setPost({ title: '', body: '' });
     }
 
@@ -24,7 +28,7 @@ const PostForm = (props) => {
                 onChange={e => setPost({ ...post, body: e.target.value })}
                 type="text"
                 placeholder="Описание поста" />
-            <MyButton onClick={handleClick}>Создать пост</MyButton>
+            <MyButton onClick={addNewPost}>Создать пост</MyButton>
         </form>
     );
 };

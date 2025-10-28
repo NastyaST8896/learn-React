@@ -1,14 +1,36 @@
 import React from 'react';
 import PostItem from './PostItem.jsx';
+import { TransitionGroup, CSSTransition } from 'react-transition-group';
 
-const PostList = ({ posts, title }) => {
+const PostList = ({ posts, title, remove }) => {
+    if (!posts.length) {
+        return (
+            <h1 style={ { textAlign: 'center' } }>
+                Посты не найдены!
+            </h1>
+        );
+    }
+
     return (
         <div>
-            <h1 style={{textAlign: 'center'}}>{title}</h1>
-            {posts.map((post, index) =>
-                <PostItem number={index + 1} post={post} key={post.id} />
-            )}
-
+            <h1 style={ { textAlign: 'center' } }>{ title }</h1>
+            <TransitionGroup>
+                { posts.map((post, index) =>
+                    <CSSTransition
+                        key={ post.id }
+                        nodeRef={ post.nodeRef }
+                        timeout={ 500 }
+                        classNames="post"
+                    >
+                        <PostItem
+                            remove={ remove }
+                            number={ index + 1 }
+                            post={ post }
+                            ref={ post.nodeRef }
+                        />
+                    </CSSTransition>
+                ) }
+            </TransitionGroup>
         </div>
     );
 };
